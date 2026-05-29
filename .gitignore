@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+cookies.txt
+*.mp4
+*.part
+*.ytdl
+*.part-Frag*
+ffmpeg.exe
+videodownload/__first_run__
+videodownload/downloads/*
+!videodownload/downloads/.gitkeep

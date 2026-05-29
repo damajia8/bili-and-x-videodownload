@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src http://127.0.0.1:8000 ws://127.0.0.1:8000 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:;">
+  <title>视频下载工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <h1>📥 视频下载工具</h1>
+
+    <!-- URL 输入区 -->
+    <section class="card">
+      <label for="url-input">视频链接</label>
+      <div class="input-row">
+        <input
+          id="url-input"
+          type="text"
+          placeholder="粘贴 X / Bilibili 视频链接..."
+          autofocus
+        >
+        <button id="parse-btn" class="btn-primary">解析</button>
+      </div>
+      <label class="checkbox-label">
+        <input id="cookies-check" type="checkbox">
+        从 Chrome 提取 Cookie (解决 B站 反爬)
+      </label>
+    </section>
+
+    <!-- 视频信息区 (解析成功后显示) -->
+    <section id="info-section" class="card hidden">
+      <h2 id="video-title"></h2>
+      <p id="video-meta"></p>
+
+      <label for="format-select">清晰度</label>
+      <select id="format-select"></select>
+
+      <label for="output-dir">保存到</label>
+      <div class="input-row">
+        <input id="output-dir" type="text" placeholder="输入保存路径, 如 D:\videos">
+        <button id="browse-btn" class="btn-secondary">默认</button>
+      </div>
+
+      <button id="download-btn" class="btn-primary">开始下载</button>
+    </section>
+
+    <!-- 进度区 (下载中显示) -->
+    <section id="progress-section" class="card hidden">
+      <h2>下载进度</h2>
+      <div class="progress-bar-bg">
+        <div id="progress-bar" class="progress-bar-fill"></div>
+      </div>
+      <p id="progress-text">准备中...</p>
+      <p id="progress-speed"></p>
+      <button id="cancel-btn" class="btn-danger">取消下载</button>
+    </section>
+
+    <!-- 完成/错误区 -->
+    <section id="result-section" class="card hidden">
+      <p id="result-text"></p>
+      <div id="result-actions" class="btn-row">
+        <button id="retry-btn" class="btn-primary hidden">重试</button>
+        <button id="clear-btn" class="btn-secondary hidden">清除</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
