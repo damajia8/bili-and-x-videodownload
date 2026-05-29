@@ -158,7 +158,7 @@ function renderInfo(data) {
 function onBrowse() {
   // 浏览器模式: 直接手动输入路径, 点击按钮填入默认值
   if (!outputDir.value) {
-    outputDir.value = "videodownload/downloads";
+    outputDir.value = "videodownload/temp";
   }
 }
 

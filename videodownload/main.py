@@ -12,8 +12,6 @@ FastAPI 后端入口
   - 所有解析/下载均走 downloader 模块 (无绕过)
 """
 
-from __future__ import annotations
-
 import os
 import uuid
 import asyncio
@@ -24,14 +22,14 @@ from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, field_validator
 
-from downloader import parse_video, download_video
+from downloader import parse_video, download_video, _cleanup_tempfiles
 
 # ──────────────────────────────────────────────
 # 路径常量
 # ──────────────────────────────────────────────
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_DOWNLOAD_DIR = os.path.join(BASE_DIR, "downloads")
+DEFAULT_DOWNLOAD_DIR = os.path.join(BASE_DIR, "temp")
 
 
 # ──────────────────────────────────────────────
@@ -227,7 +225,6 @@ def _finish_cancelled(
     loop: asyncio.AbstractEventLoop,
 ) -> None:
     """标记下载为已取消, 清理临时文件, 推送终态。"""
-    from downloader import _cleanup_tempfiles
     _cleanup_tempfiles(output_dir)
 
     final_data = {

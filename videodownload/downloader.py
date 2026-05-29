@@ -8,8 +8,6 @@
   - 解析失败时: 不绕过、不重试、不 fallback, 仅返回明确错误提示
 """
 
-from __future__ import annotations
-
 import os
 import glob
 from typing import Any, Callable, Dict, List, Optional
@@ -65,7 +63,7 @@ def _build_ydl_opts(
         "cookiesfrombrowser": ("chrome",) if use_cookies and not _has_cookies else None,
         # 输出
         # ffmpeg 路径 (项目根目录下)
-        "ffmpeg_location": os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "ffmpeg.exe")),
+        "ffmpeg_location": os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "ffmpeg.exe")),
         "quiet": True,
         "no_warnings": True,
         "ignoreerrors": False,

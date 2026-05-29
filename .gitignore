@@ -8,5 +8,5 @@ cookies.txt
 *.part-Frag*
 ffmpeg.exe
 videodownload/__first_run__
-videodownload/downloads/*
-!videodownload/downloads/.gitkeep
+videodownload/temp/*
+!videodownload/temp/.gitkeep

@@ -9,7 +9,7 @@
 
 ## 快速开始
 
-首次使用运行 `setup.bat`，之后双击 `videodownload.bat`，浏览器自动打开 `http://127.0.0.1:8000`。
+双击 `videodownload.bat`，浏览器自动打开 `http://127.0.0.1:8000`。
 
 ## 使用步骤
 
@@ -32,7 +32,7 @@ videodownload\videodownload\cookies.txt
 ### 3. 下载视频
 
 1. 选择清晰度
-2. 输入保存路径（如 `D:\videos`）
+2. 输入保存路径（如 `<你的保存目录>`）
 3. 点击「开始下载」
 
 进度条实时更新，下载完成显示保存路径。如果勾选 Cookie，可下载收藏夹和充电专属内容（需要账号有相应权限）。
@@ -40,8 +40,8 @@ videodownload\videodownload\cookies.txt
 ## 命令行使用
 
 ```cmd
-cd videodownload
-.venv\Scripts\python -m uvicorn main:app --host 127.0.0.1 --port 8000
+cd /d <项目目录>\videodownload
+..\\.venv\Scripts\python -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
 浏览器打开 `http://127.0.0.1:8000`。
